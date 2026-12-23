@@ -1,29 +1,40 @@
 # Hi, I'm Mohamed Ayoub Bihmane
 
-AI engineer in Casablanca, Morocco. I work with retrieval-augmented generation on Azure, and build backend systems in Java, Spring, Python and Node.js.
+AI engineer in Casablanca, Morocco. I build document AI and LLM systems for clients, from the first extraction prompt to the GPU server and the production pipeline that keep them running.
 
-### Selected work
+### Client work
 
-**[Course enrolment microservices](https://github.com/APOCALYPSIOUS/microservices)** · Java 17, Spring Boot 3, Spring Cloud, Kafka, Docker<br>
-Three business services behind an API gateway, with service discovery, configuration served from Git and refreshed over Kafka, and distributed tracing in Zipkin.
+My recent work is private, so clients, code and data stay unnamed. This is what I build.
 
-**[Telecom billing pipeline](https://github.com/APOCALYPSIOUS/spring-batch)** · Java 17, Spring Batch 5, PostgreSQL<br>
-A three-step batch job that loads monthly usage files, prices each account and reports the ones above a spending threshold.
+**Document processing pipeline** · Python, OCR and vision models, Claude, Azure OpenAI, Qwen, Airflow, MinIO<br>
+A pipeline that classifies scanned files page by page and extracts structured data from them.
+- Two interchangeable modes: OCR followed by an LLM, or a vision model reading the page images directly
+- Hallucination detection, field validation and matching against reference data
+- Crash recovery and retries, scheduled runs, separate development and production releases
+- Cost, latency and quality tracking in Prometheus, PostgreSQL and Grafana
 
-**[Darija comment transliterator](https://github.com/APOCALYPSIOUS/Project)** · Java, JavaFX, MySQL, YouTube Data API<br>
-A desktop app that collects YouTube and Hespress comments and converts Moroccan Arabic written in Latin letters into Arabic script.
+**Multi-party report extraction** · Python, vision models, Celery, RabbitMQ<br>
+Extracts the people and organisations named in long reports and links them to each other. Autoscaling workers process one document per task.
 
-**[Task manager API](https://github.com/APOCALYPSIOUS/tachesapp)** · Node.js, Express, MongoDB, JWT<br>
-A REST API with per-user tasks, search, sorting and completion stats.
+**AI-assisted inspection reports** · FastAPI, Claude, RabbitMQ, Azure Service Bus, Azure Container Apps<br>
+A web application that turns site notes, photos and videos into a pre-filled form, then a drafted report exported to Word. I built the backend, including a job system with retries and recovery of failed jobs.
+
+**Self-hosted LLM serving** · Python, SGLang, vLLM, Docker, NVIDIA GPUs<br>
+A service that loads, unloads and serves open models such as Qwen on on-premises GPUs, including GPU assignment, image input and diagnosing hardware failures in production.
 
 ### What I work with
 
 | | |
 |---|---|
-| **AI** | Retrieval-augmented generation, Azure OpenAI, Azure AI Search, prompt design, Streamlit |
-| **Backend** | Java, Spring Boot, Spring Cloud, Spring Batch, Node.js, Express, Python |
-| **Data and messaging** | PostgreSQL, MySQL, MongoDB, Kafka |
-| **Frontend and mobile** | Angular, TypeScript, JavaFX, Android (Java) |
-| **Tooling** | Docker, Maven, Git, Zipkin |
+| **LLMs and vision** | Claude, Azure OpenAI, Qwen, structured extraction, retrieval-augmented generation, evaluation |
+| **Model serving** | SGLang, vLLM, GPU monitoring |
+| **Backend** | Python, FastAPI, Celery, Java, Spring Boot, Node.js |
+| **Data and messaging** | PostgreSQL, MinIO, RabbitMQ, Kafka, MySQL, MongoDB |
+| **Operations** | Docker, CI/CD, Airflow, Azure, Prometheus, Grafana |
 
-I've also explored [writing data to the IOTA Shimmer ledger](https://github.com/APOCALYPSIOUS/hello_world_iota_shimmer), and worked with two teammates on [HealthBot](https://github.com/ELIDRISSI-ISMAIL/HealthBot), a health chatbot site.
+### Personal projects
+
+- **[Course enrolment microservices](https://github.com/APOCALYPSIOUS/microservices)**: Spring Cloud services with a gateway, service discovery, Kafka and tracing
+- **[Telecom billing pipeline](https://github.com/APOCALYPSIOUS/spring-batch)**: a Spring Batch job that prices monthly phone usage
+- **[Darija comment transliterator](https://github.com/APOCALYPSIOUS/Project)**: a JavaFX app that converts Latin-script Moroccan Arabic to Arabic script
+- **[Task manager API](https://github.com/APOCALYPSIOUS/tachesapp)**: a REST API with Express, MongoDB and JWT
